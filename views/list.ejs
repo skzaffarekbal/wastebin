@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Documents | WasteBin</title>
+  </head>
+
+  <body>
+    <%- include('_buttons.ejs') %>
+
+    <main class="document-list">
+      <header class="list-header">
+        <div>
+          <p class="eyebrow">WasteBin</p>
+          <h1>Your documents</h1>
+          <p class="list-subtitle"><%= list.length %> saved <%= list.length === 1 ? 'document' : 'documents' %></p>
+        </div>
+        <a class="new-document-link" href="/new">
+          <i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i>
+          New document
+        </a>
+      </header>
+
+      <% if (list.length === 0) { %>
+        <section class="empty-list">
+          <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+          <h2>No documents yet</h2>
+          <p>Create your first paste to see it here.</p>
+          <a class="new-document-link" href="/new">Create document</a>
+        </section>
+      <% } else { %>
+        <section class="document-grid" aria-label="Saved documents">
+          <% list.forEach((document) => { %>
+            <article class="document-card">
+              <div class="document-card-heading">
+                <span class="document-id"><%= document.id.slice(-6) %></span>
+                <time datetime="<%= document.createdAt.toISOString() %>">
+                  <%= document.createdAt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %>
+                </time>
+              </div>
+              <pre class="document-preview"><code><%= document.value || '(Empty document)' %></code></pre>
+              <footer class="document-actions">
+                <a href="/<%= document.id %>">Open</a>
+                <a href="/edit/<%= document.id %>">Edit</a>
+                <a href="/<%= document.id %>/duplicate">Duplicate</a>
+              </footer>
+            </article>
+          <% }) %>
+        </section>
+      <% } %>
+    </main>
+  </body>
+</html>
